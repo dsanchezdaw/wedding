@@ -64,11 +64,11 @@ export default function App() {
           <main className="book" ref={mainRef} tabIndex={-1}>
             <Countdowns oficial={wedding.oficial} celebracion={wedding.celebracion} />
             <Location ubicacion={wedding.ubicacion} />
+            <Ceremonia ceremonia={wedding.ceremonia} />
+            <Fotos fotos={wedding.fotos} />
             <Schedule horarios={wedding.horarios} />
             <Extras extras={wedding.extras} />
             <Menu menu={wedding.menu} />
-            <Fotos fotos={wedding.fotos} />
-            <Ceremonia ceremonia={wedding.ceremonia} />
           </main>
 
           <Footer novios={wedding.novios} fecha={wedding.celebracion.fecha} />

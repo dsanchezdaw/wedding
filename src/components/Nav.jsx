@@ -1,11 +1,11 @@
 const links = [
   ['#cuenta-atras', 'Cuenta atrás'],
   ['#destino', 'Destino'],
+  ['#ceremonia', 'Ceremonia'],
+  ['#fotos', 'Fotos'],
   ['#itinerario', 'Itinerario'],
   ['#a-bordo', 'A bordo'],
   ['#menu', 'Menú'],
-  ['#fotos', 'Fotos'],
-  ['#ceremonia', 'Ceremonia'],
 ]
 
 export default function Nav() {
