@@ -28,6 +28,13 @@ export const wedding = {
     cierre: 'Porque los mejores viajes siempre se disfrutan más cuando se comparten.',
   },
 
+  // Apartado "Fotos": desde esta fecha (00:00, hora local) aparece el botón de subir fotos
+  fotos: {
+    desde: '2027-02-20T00:00:00',
+    textoCerrado: 'El día de la boda podréis subir aquí todas las fotos que hagáis durante la celebración. ¡Id calentando la cámara!',
+    textoAbierto: '¡Ya es el gran día! Subid aquí las fotos que hagáis durante la celebración para que no se nos escape ningún momento del viaje.',
+  },
+
   // Destino de la celebración
   ubicacion: {
     nombre: 'La Cartuja Celebraciones',

@@ -8,6 +8,7 @@ import Location from './components/Location'
 import Schedule from './components/Schedule'
 import Extras from './components/Extras'
 import Menu from './components/Menu'
+import Fotos from './components/Fotos'
 import Footer from './components/Footer'
 
 // Debe coincidir con las animaciones de apertura de index.css
@@ -66,6 +67,7 @@ export default function App() {
             <Schedule horarios={wedding.horarios} />
             <Extras extras={wedding.extras} />
             <Menu menu={wedding.menu} />
+            <Fotos fotos={wedding.fotos} />
             <Ceremonia ceremonia={wedding.ceremonia} />
           </main>
 

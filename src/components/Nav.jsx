@@ -4,6 +4,7 @@ const links = [
   ['#itinerario', 'Itinerario'],
   ['#a-bordo', 'A bordo'],
   ['#menu', 'Menú'],
+  ['#fotos', 'Fotos'],
   ['#ceremonia', 'Ceremonia'],
 ]
 
