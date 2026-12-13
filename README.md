@@ -1,16 +1,41 @@
-# React + Vite
+# Web de boda · Salidas
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite en el front, y Cloudflare Pages Functions + R2 para las fotos.
 
-Currently, two official plugins are available:
+## Estructura de la API (`functions/`)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Ruta | Quién | Qué hace |
+|---|---|---|
+| `GET /api/fotos` | público | lista las fotos (carrusel y panel) |
+| `POST /api/fotos` | público | sube una foto (JPG/PNG/WebP/GIF, máx. 25 MB) |
+| `GET /api/fotos/:key` | público | sirve la foto (`?download=1` fuerza descarga) |
+| `DELETE /api/fotos/:key` | admin | elimina la foto |
+| `POST /api/admin/login` · `logout` · `GET session` | admin | sesión por cookie firmada (8 h) |
 
-## React Compiler
+El panel de administración está en **`/captains`**.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Puesta en marcha en Cloudflare
 
-## Expanding the Oxlint configuration
+1. **R2**: en el dashboard, R2 → *Create bucket* (por ejemplo `web-boda-fotos`). Deja el bucket privado: las fotos se sirven a través de la API.
+2. Pon el nombre de tu bucket en `wrangler.toml` (`bucket_name`).
+3. **Pages**: Workers & Pages → *Create* → *Pages* → conecta el repositorio.
+   Build command `npm run build`, output directory `dist`.
+4. **Secretos** (Settings → Variables and Secrets, o `npx wrangler pages secret put NOMBRE`):
+   - `ADMIN_USER`: usuario del panel
+   - `ADMIN_PASSWORD`: contraseña (larga)
+   - `SESSION_SECRET`: cadena aleatoria larga (`openssl rand -hex 32`)
+5. Despliega. El binding `FOTOS` sale de `wrangler.toml`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Desarrollo local
+
+```bash
+npm install
+cp .dev.vars.example .dev.vars   # usuario/clave de prueba
+npm run dev:api                  # API + R2 simulado en :8788
+npm run dev                      # web en :5173 (proxy de /api -> :8788)
+```
+
+## Fechas y textos
+
+Todo está en `src/data.js`, dentro de `fotos`: fecha de apertura de subida (`desde`),
+fecha del botón "Descargar recuerdos" (`recuerdos.desde`) y a dónde lleva (`recuerdos.url`).

@@ -1,0 +1,5 @@
+# Copia este archivo como .dev.vars para desarrollo local (no se sube a git).
+# En producción se definen como secretos en Cloudflare Pages.
+ADMIN_USER=user
+ADMIN_PASSWORD=password
+SESSION_SECRET=una-cadena-larga-y-aleatoria

@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Flaps from './Flaps'
+import { subirFoto } from '../api'
 
 function useAhora() {
   const [ahora, setAhora] = useState(() => Date.now())
@@ -10,10 +11,7 @@ function useAhora() {
   return ahora
 }
 
-function fechaCorta(fecha) {
-  return new Date(fecha)
-    .toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })
-}
+const formatear = (fecha, opciones) => new Date(fecha).toLocaleDateString('es-ES', opciones)
 
 function IconoCamara() {
   return (
@@ -23,10 +21,53 @@ function IconoCamara() {
   )
 }
 
-export default function Fotos({ fotos }) {
+function IconoDescarga() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16.1l-5.7-5.8 1.4-1.4L11 12.2V3ZM4 18h16v3H4v-3Z" />
+    </svg>
+  )
+}
+
+export default function Fotos({ fotos, onSubidas }) {
   const ahora = useAhora()
-  // Desde la fecha indicada (a las 00:00, hora local) se muestra el botón
+  const inputRef = useRef(null)
+  const [estado, setEstado] = useState(null) // { tipo: 'subiendo' | 'ok' | 'error', texto }
+
+  // Desde estas fechas (00:00, hora local) se activan los botones
   const abierto = ahora >= new Date(fotos.desde).getTime()
+  const recuerdosAbierto = ahora >= new Date(fotos.recuerdos.desde).getTime()
+  const subiendo = estado?.tipo === 'subiendo'
+
+  async function alElegir(e) {
+    const archivos = [...e.target.files]
+    e.target.value = ''
+    if (!archivos.length) return
+
+    let subidas = 0
+    const errores = []
+    for (let i = 0; i < archivos.length; i++) {
+      setEstado({ tipo: 'subiendo', texto: `Subiendo foto ${i + 1} de ${archivos.length}…` })
+      try {
+        await subirFoto(archivos[i])
+        subidas++
+      } catch (err) {
+        errores.push(err.message)
+      }
+    }
+    if (subidas) onSubidas()
+
+    if (!errores.length) {
+      setEstado({
+        tipo: 'ok',
+        texto: subidas === 1 ? '¡Foto subida! Gracias por compartirla.' : `¡${subidas} fotos subidas! Gracias por compartirlas.`,
+      })
+    } else if (subidas) {
+      setEstado({ tipo: 'error', texto: `Se han subido ${subidas}, pero ${errores.length} han fallado: ${errores[0]}` })
+    } else {
+      setEstado({ tipo: 'error', texto: errores[0] })
+    }
+  }
 
   return (
     <section id="fotos" className="page">
@@ -42,20 +83,50 @@ export default function Fotos({ fotos }) {
         {abierto ? (
           <div className="fotos-cuerpo">
             <p className="fotos-texto">{fotos.textoAbierto}</p>
-            <button type="button" className="btn-fotos">
+            <input
+              ref={inputRef}
+              type="file"
+              accept="image/*"
+              multiple
+              hidden
+              onChange={alElegir}
+            />
+            <button type="button" className="btn-fotos" disabled={subiendo} onClick={() => inputRef.current.click()}>
               <IconoCamara />
-              Subir fotos
+              {subiendo ? 'Subiendo…' : 'Subir fotos'}
             </button>
+            {estado && (
+              <p className={`fotos-mensaje fotos-mensaje-${estado.tipo}`} role="status">
+                {estado.texto}
+              </p>
+            )}
           </div>
         ) : (
           <div className="fotos-cuerpo">
             <p className="fotos-texto">{fotos.textoCerrado}</p>
             <p className="fotos-aviso">
               <IconoCamara />
-              <span>Se abre el {fechaCorta(fotos.desde)}</span>
+              <span>Se abre el {formatear(fotos.desde, { day: 'numeric', month: 'long', year: 'numeric' })}</span>
             </p>
           </div>
         )}
+
+        <div className="fotos-recuerdos">
+          {recuerdosAbierto ? (
+            <button
+              type="button"
+              className="btn-recuerdos"
+              onClick={() => fotos.recuerdos.url && window.open(fotos.recuerdos.url, '_blank', 'noopener')}
+            >
+              <IconoDescarga />
+              Descargar recuerdos
+            </button>
+          ) : (
+            <p className="fotos-nota">
+              A partir del {formatear(fotos.recuerdos.desde, { day: 'numeric', month: 'long' })} podréis pasar a recoger los recuerdos.
+            </p>
+          )}
+        </div>
       </div>
     </section>
   )

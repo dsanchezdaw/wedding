@@ -470,6 +470,118 @@ a:focus-visible, button:focus-visible {
 }
 .btn-fotos:hover { background: #fff; }
 
+.fotos-mensaje { margin: 0; font-family: var(--mono); font-size: .85rem; }
+.fotos-mensaje-ok { color: var(--amarillo); }
+.fotos-mensaje-error { color: #ff8a80; }
+.btn-fotos:disabled { opacity: .6; cursor: progress; }
+.fotos-recuerdos { padding-top: 18px; border-top: 1px solid var(--linea); }
+.fotos-nota { margin: 0; font-size: .85rem; line-height: 1.5; color: var(--suave); }
+.btn-recuerdos {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 22px;
+  border: 2px solid var(--amarillo);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--amarillo);
+  font-family: var(--body);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn-recuerdos svg { width: 1.3em; height: 1.3em; fill: currentColor; }
+.btn-recuerdos:hover { background: var(--amarillo); color: #000; }
+
+/* ---------- Galería (carrusel) ---------- */
+.galeria { position: relative; margin-top: 28px; }
+.galeria-pista {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0 0 14px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.galeria-pista li { flex: none; scroll-snap-align: start; }
+.galeria-pista img {
+  display: block;
+  height: clamp(260px, 50vw, 380px);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--panel-2);
+  border: 1px solid var(--linea);
+}
+.galeria-flecha {
+  position: absolute;
+  top: calc(50% - 21px);
+  z-index: 1;
+  width: 42px;
+  height: 42px;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--amarillo);
+  color: #000;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.galeria-prev { left: -10px; }
+.galeria-next { right: -10px; }
+
+/* ---------- Panel de administración (/captains) ---------- */
+.cap { min-height: 100vh; padding: 40px var(--gutter); }
+.cap h1 { margin: 4px 0 0; font-size: clamp(1.6rem, 5vw, 2.4rem); text-transform: uppercase; letter-spacing: .04em; }
+.cap h1 small { color: var(--amarillo); font-family: var(--mono); font-size: .6em; }
+.cap-etiqueta { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); }
+.cap-login {
+  display: grid;
+  gap: 16px;
+  max-width: 380px;
+  margin: 10vh auto 0;
+  padding: 28px;
+  border: 1px solid var(--linea);
+  background: var(--panel);
+}
+.cap-login label { display: grid; gap: 6px; font-size: .9rem; color: var(--suave); }
+.cap-login input {
+  padding: 12px;
+  border: 1px solid var(--linea);
+  background: var(--negro);
+  color: var(--texto);
+  font: inherit;
+}
+.cap-login input:focus { outline: 2px solid var(--amarillo); }
+.cap-cabecera { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; margin-bottom: 28px; }
+.cap-error { margin: 0; color: #ff8a80; font-family: var(--mono); font-size: .85rem; }
+.cap-vacio { color: var(--suave); }
+.cap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.cap-foto { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--linea); background: var(--panel); }
+.cap-foto img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--negro); }
+.cap-meta { font-family: var(--mono); font-size: .7rem; color: var(--suave); }
+.cap-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.cap-btn {
+  padding: 8px 12px;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  background: var(--panel-2);
+  color: var(--texto);
+  font: 700 .8rem var(--body);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cap-btn:hover { border-color: var(--amarillo); color: var(--amarillo); }
+.cap-peligro { border-color: #ff5a4d; color: #ff8a80; }
+.cap-peligro:hover { background: #ff5a4d; color: #000; border-color: #ff5a4d; }
+
 /* ================= Pie ================= */
 .footer {
   padding: 56px 20px 52px;

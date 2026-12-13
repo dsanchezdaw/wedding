@@ -1,0 +1,8 @@
+name = "web-boda-pages"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+# Bucket de R2 donde se guardan las fotos. Cambia bucket_name por el nombre del tuyo.
+[[r2_buckets]]
+binding = "FOTOS"
+bucket_name = "web-boda-fotos"

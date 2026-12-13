@@ -32,6 +32,11 @@ export const wedding = {
   fotos: {
     desde: '2027-02-20T00:00:00',
     textoCerrado: 'El día de la boda podréis subir aquí todas las fotos que hagáis durante la celebración. ¡Id calentando la cámara!',
+    // Descarga de recuerdos: desde esta fecha aparece el botón. `url` es a donde lleva al pulsarlo.
+    recuerdos: {
+      desde: '2027-02-22T00:00:00',
+      url: '',
+    },
     textoAbierto: '¡Ya es el gran día! Subid aquí las fotos que hagáis durante la celebración para que no se nos escape ningún momento del viaje.',
   },
 

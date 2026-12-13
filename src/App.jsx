@@ -9,6 +9,8 @@ import Schedule from './components/Schedule'
 import Extras from './components/Extras'
 import Menu from './components/Menu'
 import Fotos from './components/Fotos'
+import Galeria from './components/Galeria'
+import { useFotos } from './useFotos'
 import Footer from './components/Footer'
 
 // Debe coincidir con las animaciones de apertura de index.css
@@ -32,6 +34,7 @@ export default function App() {
   // 'cerrado' -> 'abriendo' -> 'abierto'
   const [fase, setFase] = useState('cerrado')
   const mainRef = useRef(null)
+  const { fotos, recargar } = useFotos()
 
   const abrir = () => {
     if (fase !== 'cerrado') return
@@ -65,10 +68,11 @@ export default function App() {
             <Countdowns oficial={wedding.oficial} celebracion={wedding.celebracion} />
             <Location ubicacion={wedding.ubicacion} />
             <Ceremonia ceremonia={wedding.ceremonia} />
-            <Fotos fotos={wedding.fotos} />
+            <Fotos fotos={wedding.fotos} onSubidas={recargar} />
             <Schedule horarios={wedding.horarios} />
             <Extras extras={wedding.extras} />
             <Menu menu={wedding.menu} />
+            <Galeria fotos={fotos} />
           </main>
 
           <Footer novios={wedding.novios} fecha={wedding.celebracion.fecha} />
