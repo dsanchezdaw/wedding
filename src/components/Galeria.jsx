@@ -21,7 +21,11 @@ export default function Galeria({ fotos }) {
         <ul className="galeria-pista" ref={pista} tabIndex={0} aria-label="Carrusel de fotos">
           {fotos.map((f, i) => (
             <li key={f.key}>
-              <img src={f.url} alt={`Foto ${fotos.length - i} de la boda`} loading="lazy" decoding="async" />
+              {f.tipo?.startsWith('video/') ? (
+                <video src={f.url} controls preload="metadata" playsInline aria-label={`Vídeo ${fotos.length - i} de la boda`} />
+              ) : (
+                <img src={f.url} alt={`Foto ${fotos.length - i} de la boda`} loading="lazy" decoding="async" />
+              )}
             </li>
           ))}
         </ul>

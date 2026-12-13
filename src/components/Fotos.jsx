@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Flaps from './Flaps'
-import { subirFoto } from '../api'
+import { esVideo, subirFoto, subirVideo } from '../api'
 
 function useAhora() {
   const [ahora, setAhora] = useState(() => Date.now())
@@ -47,9 +47,18 @@ export default function Fotos({ fotos, onSubidas }) {
     let subidas = 0
     const errores = []
     for (let i = 0; i < archivos.length; i++) {
-      setEstado({ tipo: 'subiendo', texto: `Subiendo foto ${i + 1} de ${archivos.length}…` })
+      const archivo = archivos[i]
+      const video = esVideo(archivo)
+      const nombre = video ? 'vídeo' : 'foto'
       try {
-        await subirFoto(archivos[i])
+        setEstado({ tipo: 'subiendo', texto: `Subiendo ${nombre} ${i + 1} de ${archivos.length}…` })
+        if (video) {
+          await subirVideo(archivo, (porcentaje) => {
+            setEstado({ tipo: 'subiendo', texto: `Subiendo ${nombre} ${i + 1} de ${archivos.length} (${porcentaje} %)…` })
+          })
+        } else {
+          await subirFoto(archivo)
+        }
         subidas++
       } catch (err) {
         errores.push(err.message)
@@ -60,7 +69,7 @@ export default function Fotos({ fotos, onSubidas }) {
     if (!errores.length) {
       setEstado({
         tipo: 'ok',
-        texto: subidas === 1 ? '¡Foto subida! Gracias por compartirla.' : `¡${subidas} fotos subidas! Gracias por compartirlas.`,
+        texto: subidas === 1 ? '¡Archivo subido! Gracias por compartirlo.' : `¡${subidas} archivos subidos! Gracias por compartirlos.`,
       })
     } else if (subidas) {
       setEstado({ tipo: 'error', texto: `Se han subido ${subidas}, pero ${errores.length} han fallado: ${errores[0]}` })
@@ -86,15 +95,16 @@ export default function Fotos({ fotos, onSubidas }) {
             <input
               ref={inputRef}
               type="file"
-              accept="image/*"
+              accept="image/*,video/mp4,video/quicktime,video/webm"
               multiple
               hidden
               onChange={alElegir}
             />
             <button type="button" className="btn-fotos" disabled={subiendo} onClick={() => inputRef.current.click()}>
               <IconoCamara />
-              {subiendo ? 'Subiendo…' : 'Subir fotos'}
+              {subiendo ? 'Subiendo…' : 'Subir fotos y vídeos'}
             </button>
+            <p className="fotos-nota">También puedes subir vídeos MP4, MOV o WebM de hasta 250 MB.</p>
             {estado && (
               <p className={`fotos-mensaje fotos-mensaje-${estado.tipo}`} role="status">
                 {estado.texto}

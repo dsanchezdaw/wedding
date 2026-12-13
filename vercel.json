@@ -3,6 +3,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://web-boda-pages.pages.dev/api/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }

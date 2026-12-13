@@ -88,9 +88,13 @@ function Panel({ alSalir }) {
       <ul className="cap-grid">
         {fotos?.map((f) => (
           <li key={f.key} className="cap-foto">
-            <a href={f.url} target="_blank" rel="noreferrer">
-              <img src={f.url} alt="" loading="lazy" decoding="async" />
-            </a>
+            {f.tipo?.startsWith('video/') ? (
+              <video src={f.url} controls preload="metadata" />
+            ) : (
+              <a href={f.url} target="_blank" rel="noreferrer">
+                <img src={f.url} alt="" loading="lazy" decoding="async" />
+              </a>
+            )}
             <div className="cap-meta">
               {new Date(f.subida).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })}
               {' · '}

@@ -7,8 +7,8 @@ React + Vite en el front, y Cloudflare Pages Functions + R2 para las fotos.
 | Ruta | Quién | Qué hace |
 |---|---|---|
 | `GET /api/fotos` | público | lista las fotos (carrusel y panel) |
-| `POST /api/fotos` | público | sube una foto (JPG/PNG/WebP/GIF, máx. 25 MB) |
-| `GET /api/fotos/:key` | público | sirve la foto (`?download=1` fuerza descarga) |
+| `POST /api/fotos` | público | sube una foto (JPG/PNG/WebP/GIF, máx. 25 MB) o un vídeo MP4/MOV/WebM (máx. 250 MB, por fragmentos) |
+| `GET /api/fotos/:key` | público | sirve fotos y vídeos (`?download=1` fuerza descarga; admite rangos para reproducir vídeos) |
 | `DELETE /api/fotos/:key` | admin | elimina la foto |
 | `POST /api/admin/login` · `logout` · `GET session` | admin | sesión por cookie firmada (8 h) |
 

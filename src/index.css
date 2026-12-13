@@ -509,7 +509,7 @@ a:focus-visible, button:focus-visible {
   scrollbar-width: thin;
 }
 .galeria-pista li { flex: none; scroll-snap-align: start; }
-.galeria-pista img {
+.galeria-pista img, .galeria-pista video {
   display: block;
   height: clamp(260px, 50vw, 380px);
   aspect-ratio: 3 / 4;
@@ -563,7 +563,7 @@ a:focus-visible, button:focus-visible {
 .cap-vacio { color: var(--suave); }
 .cap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .cap-foto { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--linea); background: var(--panel); }
-.cap-foto img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--negro); }
+.cap-foto img, .cap-foto video { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--negro); }
 .cap-meta { font-family: var(--mono); font-size: .7rem; color: var(--suave); }
 .cap-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
 .cap-btn {
